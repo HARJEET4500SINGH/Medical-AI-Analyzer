@@ -1,0 +1,7 @@
+* text=auto
+*.pdf binary
+*.mp4 binary
+*.png binary
+*.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf

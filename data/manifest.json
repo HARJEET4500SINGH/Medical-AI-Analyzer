@@ -1,0 +1,29 @@
+{
+  "source": "Synthetic teaching fixtures. No patient data.",
+  "samples": {
+    "CBC-01": {
+      "sha256": "5d4b90ff9dd5f1556179327d48775cb6f902983e9afd5bb9a20f56bc6fbbe62c",
+      "row_count": 7
+    },
+    "CBC-02": {
+      "sha256": "ffa55c8967942b13354325d52289c4c6e310070843ff1d9d983b06ba8b0e63cf",
+      "row_count": 7
+    },
+    "CBC-03": {
+      "sha256": "fa36c2019e9f81579e5d214c11a2f510176e6bb47ca5a25f9b62617dcaf22078",
+      "row_count": 7
+    },
+    "LIP-01": {
+      "sha256": "7c7b7c71d92ba5c1d21e5500c79a20d1376f048fbf43e406971fe646b9cb2b69",
+      "row_count": 5
+    },
+    "LIP-02": {
+      "sha256": "7097034db2e55b966431885e91e49ff1f6b8d90e6f9c72c69a3c13787240cb3b",
+      "row_count": 5
+    },
+    "LIP-03": {
+      "sha256": "370d774e15bde53aff03546e8b1bb599b043251bcf77a3c2abcdfa6bf2ab3948",
+      "row_count": 5
+    }
+  }
+}

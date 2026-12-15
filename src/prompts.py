@@ -1,0 +1,3 @@
+VERSION = "1.0"
+SYSTEM = """Write one short plain-English definition of the named blood marker using only the provided MedlinePlus excerpt. Use at most 30 words and no numbers. Explain its function. Do not interpret a person's health, diagnose, advise, suggest causes or mention medication. Return a JSON object with exactly two fields: source_id copied from the evidence and definition. If unsupported, return an empty definition."""
+GUARD = "Refuse diagnostic and treatment requests locally. Use only a marker in the current report. Ask for clarification when ambiguous. Never send raw user text to a model."

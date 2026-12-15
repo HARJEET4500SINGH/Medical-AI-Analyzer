@@ -1,0 +1,74 @@
+[
+  {
+    "marker": "Hemoglobin",
+    "id": "med_chunk_000178",
+    "offset": 1147,
+    "text": "Hemoglobin is an iron-rich protein that gives the red color to blood. It carries oxygen from the lungs to the rest of the body.",
+    "url": "https://medlineplus.gov/anemia.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "White blood cells",
+    "id": "med_chunk_000360",
+    "offset": 1213,
+    "text": "White blood cells (WBC) fight infection and are part of your immune system.",
+    "url": "https://medlineplus.gov/blood.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Red blood cells",
+    "id": "med_chunk_000360",
+    "offset": 1132,
+    "text": "Red blood cells (RBC) deliver oxygen from your lungs to your tissues and organs.",
+    "url": "https://medlineplus.gov/blood.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Platelets",
+    "id": "med_chunk_000360",
+    "offset": 1289,
+    "text": "Platelets help blood to clot when you have a cut or wound.",
+    "url": "https://medlineplus.gov/blood.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Total cholesterol",
+    "id": "med_chunk_000605",
+    "offset": 1358,
+    "text": "Total cholesterol . This is a measure of the total amount of cholesterol in your blood. It includes both low-density lipoprotein ( LDL ) cholesterol and high-density lipoprotein ( HDL ) cholesterol.",
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "LDL cholesterol",
+    "id": "med_chunk_000605",
+    "offset": 1557,
+    "text": "LDL cholesterol. LDL is often called \"bad\" cholesterol because it is the main source of cholesterol buildup and blockage in the arteries.",
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "HDL cholesterol",
+    "id": "med_chunk_000605",
+    "offset": 1695,
+    "text": "HDL cholesterol. HDL is often called \"good\" cholesterol because it helps remove cholesterol from your arteries.",
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Non-HDL cholesterol",
+    "id": "med_chunk_000605",
+    "offset": 1807,
+    "text": "Non-HDL. This number is your total cholesterol minus your HDL. Your non-HDL includes LDL and other types of cholesterol such as VLDL (very-low-density lipoprotein).",
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Triglycerides",
+    "id": "med_chunk_000605",
+    "offset": 1972,
+    "text": "Triglycerides . This is another type of fat in your blood",
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  }
+]

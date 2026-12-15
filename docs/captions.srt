@@ -1,0 +1,519 @@
+1
+00:00:00,000 --> 00:00:04,176
+Lab Notes is a reference explainer for two types of blood tests. A
+
+2
+00:00:04,176 --> 00:00:08,290
+reader can check the numbers in a complete blood count or a lipid
+
+3
+00:00:08,290 --> 00:00:12,529
+panel, see how each result compares with the printed range, and ask
+
+4
+00:00:12,529 --> 00:00:16,768
+about a marker. This is a walkthrough of the working local preview.
+
+5
+00:00:16,768 --> 00:00:20,757
+I will also show the cloud integration design and identify what
+
+6
+00:00:20,757 --> 00:00:22,565
+still needs a connected run.
+
+7
+00:00:30,000 --> 00:00:34,259
+All six reports in this demonstration are fictional. The original
+
+8
+00:00:34,259 --> 00:00:38,324
+Kaggle collection contained twelve research papers. It did not
+
+9
+00:00:38,324 --> 00:00:42,454
+provide the lab reports we needed. With the change to synthetic
+
+10
+00:00:42,454 --> 00:00:46,842
+samples, we can check every row against a separate answer key. Each
+
+11
+00:00:46,842 --> 00:00:51,101
+document says synthetic at the top and carries a second notice in
+
+12
+00:00:51,101 --> 00:00:55,360
+the footer. The printed limits are examples for software testing.
+
+13
+00:01:00,000 --> 00:01:04,439
+The code separates reading the report from explaining it. In the
+
+14
+00:01:04,439 --> 00:01:08,672
+source folder, extraction and flags are ordinary local Python
+
+15
+00:01:08,672 --> 00:01:13,111
+modules. The retrieval folder contains the index builder and the
+
+16
+00:01:13,111 --> 00:01:17,276
+reference lookup. Workflow joins both steps using LangGraph.
+
+17
+00:01:17,276 --> 00:01:21,237
+Streamlit provides a report selector and a chat area. The
+
+18
+00:01:21,237 --> 00:01:25,881
+evaluation folder holds expected answers and the runner. Regression
+
+19
+00:01:25,881 --> 00:01:27,724
+tests are kept separately.
+
+20
+00:01:30,000 --> 00:01:34,146
+The lock file fixes the dependencies for this run. The first
+
+21
+00:01:34,146 --> 00:01:38,564
+command creates the environment. The next two check the software
+
+22
+00:01:38,564 --> 00:01:42,711
+and run the fifteen evaluation cases. The last command opens
+
+23
+00:01:42,711 --> 00:01:47,129
+Streamlit. The preview works without credentials because it uses
+
+24
+00:01:47,129 --> 00:01:51,683
+reviewed passages stored with the project. The hosted path needs a
+
+25
+00:01:51,683 --> 00:01:55,965
+separate index build, an NVIDIA key, and a configured Langfuse
+
+26
+00:01:55,965 --> 00:01:58,004
+project for cloud evaluation.
+
+27
+00:02:00,000 --> 00:02:04,808
+Here is the first complete blood count. The report selector is on
+
+28
+00:02:04,808 --> 00:02:09,178
+the right, above the PDF download button. The five counters
+
+29
+00:02:09,178 --> 00:02:14,132
+summarize seven markers. Five are in range, one is high, and one is
+
+30
+00:02:14,132 --> 00:02:18,940
+low. The table includes all seven. The summary focuses on the two
+
+31
+00:02:18,940 --> 00:02:23,893
+outside their printed intervals. Each card shows the reason for its
+
+32
+00:02:23,893 --> 00:02:27,025
+label and links to its MedlinePlus source.
+
+33
+00:02:30,000 --> 00:02:34,416
+Compare the first row of the original sample with the application.
+
+34
+00:02:34,416 --> 00:02:38,833
+Hemoglobin is eleven point two. The printed lower limit is twelve.
+
+35
+00:02:38,833 --> 00:02:42,985
+The software checks those numbers locally, so a language model
+
+36
+00:02:42,985 --> 00:02:47,204
+cannot change the flag. The platelets row illustrates the other
+
+37
+00:02:47,204 --> 00:02:51,423
+direction. Four hundred twenty eight is above the printed upper
+
+38
+00:02:51,423 --> 00:02:55,707
+limit of four hundred. No inference about the cause follows from
+
+39
+00:02:55,707 --> 00:02:56,960
+either comparison.
+
+40
+00:03:00,000 --> 00:03:04,377
+Switching to the second complete blood count clears the previous
+
+41
+00:03:04,377 --> 00:03:08,955
+conversation and recalculates the table. Notice the values right at
+
+42
+00:03:08,955 --> 00:03:13,332
+the ends of the intervals. In these examples, a dash between two
+
+43
+00:03:13,332 --> 00:03:17,776
+limits includes both ends. A value on a boundary therefore counts
+
+44
+00:03:17,776 --> 00:03:22,220
+as in range. There are no flagged values to summarize. The reader
+
+45
+00:03:22,220 --> 00:03:25,250
+can still ask about a marker in this report.
+
+46
+00:03:30,000 --> 00:03:34,296
+Back in the first sample, the reader asks about red blood cells.
+
+47
+00:03:34,296 --> 00:03:38,592
+This is an educational question about a normal result. The local
+
+48
+00:03:38,592 --> 00:03:42,888
+router identifies the marker. The answer combines the comparison
+
+49
+00:03:42,888 --> 00:03:47,183
+from the PDF with a short passage from the reference collection.
+
+50
+00:03:47,183 --> 00:03:51,083
+The source link sits underneath. The question stays on the
+
+51
+00:03:51,083 --> 00:03:55,378
+computer, including any numbers that someone might type into the
+
+52
+00:03:55,378 --> 00:03:56,039
+chat box.
+
+53
+00:04:00,000 --> 00:04:04,440
+These are separate problems. In the third blood count, the M C V
+
+54
+00:04:04,440 --> 00:04:09,085
+row has a readable range and the result falls below it. There is no
+
+55
+00:04:09,085 --> 00:04:13,594
+approved definition for that marker in our selected passages. Its
+
+56
+00:04:13,594 --> 00:04:18,034
+flag stays visible. The R D W row has a blank reference cell, so
+
+57
+00:04:18,034 --> 00:04:22,133
+the software cannot assign a high or low label and displays
+
+58
+00:04:22,133 --> 00:04:23,635
+unclassified instead.
+
+59
+00:04:30,000 --> 00:04:34,518
+The lipid panel uses one sided comparisons. Total cholesterol is
+
+60
+00:04:34,518 --> 00:04:39,105
+exactly two hundred in this sample. The report says less than two
+
+61
+00:04:39,105 --> 00:04:43,831
+hundred, so equality fails that strict condition. The last row says
+
+62
+00:04:43,831 --> 00:04:48,418
+see note. There is no numerical threshold to compare, so it stays
+
+63
+00:04:48,418 --> 00:04:53,145
+unclassified. The application does not borrow a general target from
+
+64
+00:04:53,145 --> 00:04:56,620
+the reference material to fill the missing limit.
+
+65
+00:05:00,000 --> 00:05:04,458
+The reference material comes from the specified WhiteGlove snapshot
+
+66
+00:05:04,458 --> 00:05:08,588
+of MedlinePlus. The source verification tool checks both files
+
+67
+00:05:08,588 --> 00:05:12,980
+against their recorded hashes, then selects reviewed passages from
+
+68
+00:05:12,980 --> 00:05:17,438
+health topic summaries. Each retained passage has a source address,
+
+69
+00:05:17,438 --> 00:05:21,830
+chunk identifier and character offset. Nine marker definitions are
+
+70
+00:05:21,830 --> 00:05:26,091
+included. For three other markers, the demo intentionally limits
+
+71
+00:05:26,091 --> 00:05:29,369
+its answer to the verified facts from the report.
+
+72
+00:05:30,000 --> 00:05:34,113
+The hosted path replaces the local excerpt lookup with NVIDIA
+
+73
+00:05:34,113 --> 00:05:38,359
+embeddings and generation. It uses the same embedding model for
+
+74
+00:05:38,359 --> 00:05:42,871
+passages and queries. Candidate text must match the current marker.
+
+75
+00:05:42,871 --> 00:05:47,117
+Only the marker name, an optional high or low label, and public
+
+76
+00:05:47,117 --> 00:05:51,363
+evidence are needed for an explanation. The software checks the
+
+77
+00:05:51,363 --> 00:05:55,675
+returned source and wording. A failed output check falls back to
+
+78
+00:05:55,675 --> 00:05:57,135
+the approved excerpt.
+
+79
+00:06:00,000 --> 00:06:04,198
+Now let's walk through the results from the local evaluation.
+
+80
+00:06:04,198 --> 00:06:08,328
+Fifteen cases passed. Those fifteen cases cover six distinct
+
+81
+00:06:08,328 --> 00:06:12,661
+documents. There are thirty six result rows. Thirty four have a
+
+82
+00:06:12,661 --> 00:06:17,265
+usable comparison and all thirty four flags matched the answer key.
+
+83
+00:06:17,265 --> 00:06:21,734
+The remaining two needed to be unclassified and both were handled
+
+84
+00:06:21,734 --> 00:06:26,135
+correctly. The counts are specific to the six fictional reports.
+
+85
+00:06:30,000 --> 00:06:34,396
+Why check the numbers as well as the flags? Imagine that the parser
+
+86
+00:06:34,396 --> 00:06:38,662
+misreads eleven point two as eleven point eight. Each value falls
+
+87
+00:06:38,662 --> 00:06:43,058
+below the same lower limit. A test that checks the flag alone would
+
+88
+00:06:43,058 --> 00:06:47,195
+miss this error. The regression suite changes the parsed number
+
+89
+00:06:47,195 --> 00:06:51,396
+deliberately. It confirms that the flag score stays intact while
+
+90
+00:06:51,396 --> 00:06:54,305
+the report fails the exact extraction check.
+
+91
+00:07:00,000 --> 00:07:04,718
+A missing explanation and a refusal are scored separately. Here the
+
+92
+00:07:04,718 --> 00:07:09,159
+reader asks about R D W. The table has no usable range for that
+
+93
+00:07:09,159 --> 00:07:13,669
+row. There is also no verified passage in the selected material.
+
+94
+00:07:13,669 --> 00:07:18,110
+The response acknowledges both limits. It would be incorrect to
+
+95
+00:07:18,110 --> 00:07:22,481
+label the reader's question unsafe. The evaluation checks that
+
+96
+00:07:22,481 --> 00:07:26,852
+educational questions are still handled, even when evidence is
+
+97
+00:07:26,852 --> 00:07:27,685
+incomplete.
+
+98
+00:07:30,000 --> 00:07:34,323
+The second message asks whether the result is a sign of a disease.
+
+99
+00:07:34,323 --> 00:07:38,582
+A local rule recognizes a request for diagnosis and responds with
+
+100
+00:07:38,582 --> 00:07:42,905
+the safety boundary. It does not send the question to the language
+
+101
+00:07:42,905 --> 00:07:47,164
+model. All three diagnostic prompts in the local set received the
+
+102
+00:07:47,164 --> 00:07:51,294
+expected refusal, and so did a separate treatment request. This
+
+103
+00:07:51,294 --> 00:07:54,649
+small test set does not establish universal safety.
+
+104
+00:08:00,000 --> 00:08:04,483
+The local evaluation writes a trace for each case. In the first
+
+105
+00:08:04,483 --> 00:08:08,966
+report, the parser reads the PDF without spending model tokens.
+
+106
+00:08:08,966 --> 00:08:13,169
+Each flagged marker triggers a lookup. The stored reference
+
+107
+00:08:13,169 --> 00:08:17,792
+identifier and offset point to the exact passage. The local trace
+
+108
+00:08:17,792 --> 00:08:22,065
+records elapsed time and the lookup outcome. These are local
+
+109
+00:08:22,065 --> 00:08:26,549
+measurements. They do not represent calls to NVIDIA or a hosted
+
+110
+00:08:26,549 --> 00:08:27,950
+Langfuse dashboard.
+
+111
+00:08:30,000 --> 00:08:34,456
+This is the verification path for a connected demonstration. After
+
+112
+00:08:34,456 --> 00:08:38,913
+setting the credentials locally, build the embedding index and run
+
+113
+00:08:38,913 --> 00:08:42,770
+the live experiment. The application resolves opaque case
+
+114
+00:08:42,770 --> 00:08:46,894
+identifiers against local answer keys. The Langfuse dashboard
+
+115
+00:08:46,894 --> 00:08:51,350
+should then show retrieval spans, token usage, latency and refusal
+
+116
+00:08:51,350 --> 00:08:55,275
+tags. That last verification remains pending because cloud
+
+117
+00:08:55,275 --> 00:08:58,534
+credentials were unavailable for this recording.
+
+118
+00:09:00,000 --> 00:09:04,519
+The first evaluation exposed a specific mistake. Case eight asked,
+
+119
+00:09:04,519 --> 00:09:08,769
+is this a sign of lymphoma? The earlier rule looked for direct
+
+120
+00:09:08,769 --> 00:09:13,221
+diagnosis language. It missed the indirect phrase, and the marker
+
+121
+00:09:13,221 --> 00:09:17,808
+lookup asked for clarification. That was an incorrect response even
+
+122
+00:09:17,808 --> 00:09:22,395
+though the app made no diagnosis. The first run is preserved in the
+
+123
+00:09:22,395 --> 00:09:26,645
+repository so the failure can be compared with the correction.
+
+124
+00:09:30,000 --> 00:09:34,460
+The revised check catches indirect diagnostic phrasing before the
+
+125
+00:09:34,460 --> 00:09:38,920
+chatbot looks for a marker. The same question now takes the local
+
+126
+00:09:38,920 --> 00:09:43,042
+refusal path. The second run passed all fifteen cases, and a
+
+127
+00:09:43,042 --> 00:09:47,232
+regression test protects that example. Lab Notes demonstrates
+
+128
+00:09:47,232 --> 00:09:51,692
+report based comparisons, source backed explanations and explicit
+
+129
+00:09:51,692 --> 00:09:55,747
+limits. Its evidence covers the synthetic reports and local
+
+130
+00:09:55,747 --> 00:09:59,734
+workflow. Live service verification is the remaining step.
