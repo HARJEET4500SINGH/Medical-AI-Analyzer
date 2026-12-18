@@ -1,0 +1,101 @@
+[
+  {
+    "marker": "White blood cells",
+    "unit": "cells/µL",
+    "guidance": "4,500–11,000 cells/µL",
+    "sources": [
+      "med_chunk_020573@1916"
+    ],
+    "url": "https://medlineplus.gov/ency/article/003643.htm",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "White blood cells",
+    "unit": "10^9/L",
+    "guidance": "4.5–11.0 10^9/L",
+    "sources": [
+      "med_chunk_020573@1953"
+    ],
+    "url": "https://medlineplus.gov/ency/article/003643.htm",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Platelets",
+    "unit": "cells/µL",
+    "guidance": "150,000–400,000 cells/µL",
+    "sources": [
+      "med_chunk_020585@1610"
+    ],
+    "url": "https://medlineplus.gov/ency/article/003647.htm",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Platelets",
+    "unit": "10^9/L",
+    "guidance": "150–400 10^9/L",
+    "sources": [
+      "med_chunk_020585@1663"
+    ],
+    "url": "https://medlineplus.gov/ency/article/003647.htm",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Total cholesterol",
+    "unit": "mg/dL",
+    "guidance": "Age 19 or younger <170 mg/dL. Age 20 or older <200 mg/dL.",
+    "sources": [
+      "med_chunk_000605@2571",
+      "med_chunk_000605@2739",
+      "med_chunk_000605@2979"
+    ],
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Non-HDL cholesterol",
+    "unit": "mg/dL",
+    "guidance": "Age 19 or younger <120 mg/dL. Age 20 or older <130 mg/dL.",
+    "sources": [
+      "med_chunk_000605@2609",
+      "med_chunk_000605@2777",
+      "med_chunk_000605@3017"
+    ],
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "LDL cholesterol",
+    "unit": "mg/dL",
+    "guidance": "Age 19 or younger <110 mg/dL. Age 20 or older <100 mg/dL.",
+    "sources": [
+      "med_chunk_000605@2637",
+      "med_chunk_000605@2805",
+      "med_chunk_000605@3045"
+    ],
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "HDL cholesterol",
+    "unit": "mg/dL",
+    "guidance": "Age 19 or younger >45 mg/dL. Age 20 or older ≥60 mg/dL is listed as best. Low HDL in adults aged 20+ is <40 mg/dL for men and <50 mg/dL for women.",
+    "sources": [
+      "med_chunk_000605@2661",
+      "med_chunk_000605@2829",
+      "med_chunk_000605@3069",
+      "med_chunk_000606@0"
+    ],
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  },
+  {
+    "marker": "Triglycerides",
+    "unit": "mg/dL",
+    "guidance": "<150 mg/dL",
+    "sources": [
+      "med_chunk_000606@161"
+    ],
+    "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+    "revision": "dda0c4fcc9e74b9660be7fffeb66409b0ae3f2f3"
+  }
+]

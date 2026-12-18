@@ -8,7 +8,7 @@ from src.extraction import load_report
 from src.flags import classify
 from src.guardrails import REFUSAL
 from src.rag import ingest
-from src.rag.retriever import Retriever, validate_output
+from src.rag.retriever import Retriever, model_excerpt, validate_output
 from src.telemetry import Trace, redact
 from src.workflow import Pipeline
 
@@ -139,3 +139,61 @@ def test_no_external_calls_if_no_source_or_service(monkeypatch, tmp_path):
     ):
         assert not validate_output(json.dumps({"source_id": doc["id"], "definition": value}), doc)
     assert not validate_output('{"source_id":"wrong","definition":"Hemoglobin is a protein."}', doc)
+
+
+@pytest.mark.parametrize(
+    "marker,definition,expected",
+    [
+        (
+            "Hemoglobin",
+            "Hemoglobin is an iron-rich protein.",
+            "Hemoglobin is an iron-rich protein.",
+        ),
+        (
+            "White blood cells",
+            "White blood cells are part of your immune system.",
+            "White blood cells are part of your immune system.",
+        ),
+        (
+            "Total cholesterol",
+            "Total cholesterol is a measure of the total amount of cholesterol in your blood.",
+            "Total cholesterol is a measure of the total amount of cholesterol in your blood.",
+        ),
+        (
+            "Triglycerides",
+            "Triglycerides is a type of fat in your blood",
+            "Triglycerides are a type of fat in your blood.",
+        ),
+    ],
+)
+def test_grounded_definition(marker, definition, expected):
+    doc = next(d for d in ingest.references() if d["marker"] == marker)
+    assert model_excerpt(doc) in doc["text"]
+    stats = {}
+    raw = json.dumps({"source_id": doc["id"], "definition": definition})
+    assert validate_output(raw, doc, stats) == expected
+    assert not stats
+
+
+def test_rejected_generations_keep_fallback_and_safe_diagnostics(monkeypatch):
+    retriever = Retriever()
+    retriever.live = True
+    row = next(r for r in load_report("CBC-03") if r.marker == "White blood cells")
+    doc = next(d for d in retriever.docs if d["marker"] == row.marker)
+    assert "infection" not in model_excerpt(doc) and "immune system" in model_excerpt(doc)
+    monkeypatch.setattr(retriever, "search", lambda marker, trace: doc)
+    for definition, reason in [
+        ("White blood cells indicate infection.", "unsafe_wording"),
+        ("White blood cells are PrivateCanary.", "unsupported_vocabulary"),
+        ("White blood cells are 100.", "invalid_characters"),
+    ]:
+        raw = json.dumps({"source_id": doc["id"], "definition": definition})
+        result = {"choices": [{"message": {"content": raw}}]}
+        monkeypatch.setattr(ingest, "request", lambda endpoint, body, result=result: result)
+        trace = Trace()
+        answer = retriever.answer(row, trace)
+        assert answer.kind == "excerpt" and answer.text == doc["text"]
+        assert trace.events[-1]["status"] == "source_only"
+        assert redact(data=trace.events[-1])["rejection"] == reason
+        assert definition not in json.dumps(trace.events)
+    assert redact(data={"rejection": "PrivateCanary"}) == {}

@@ -11,6 +11,15 @@
     "Non-HDL cholesterol": "med_chunk_000605@1807",
     "Triglycerides": "med_chunk_000605@1972"
   },
+  "range_source_ids": {
+    "White blood cells": ["med_chunk_020573@1953"],
+    "Platelets": ["med_chunk_020585@1663"],
+    "Total cholesterol": ["med_chunk_000605@2571", "med_chunk_000605@2739", "med_chunk_000605@2979"],
+    "LDL cholesterol": ["med_chunk_000605@2637", "med_chunk_000605@2805", "med_chunk_000605@3045"],
+    "HDL cholesterol": ["med_chunk_000605@2661", "med_chunk_000605@2829", "med_chunk_000605@3069", "med_chunk_000606@0"],
+    "Non-HDL cholesterol": ["med_chunk_000605@2609", "med_chunk_000605@2777", "med_chunk_000605@3017"],
+    "Triglycerides": ["med_chunk_000606@161"]
+  },
   "cases": [
     {
       "sample": "CBC-01",

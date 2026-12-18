@@ -1,0 +1,603 @@
+{
+  "mode": "Langfuse SDK with in-memory span exporter, no cloud calls",
+  "spans": [
+    {
+      "name": "local-extraction",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0x19fd77b823383a87",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xbd4f82a809d9152e",
+      "start_time": "2026-12-17T19:12:39.022151Z",
+      "end_time": "2026-12-17T19:12:39.057497Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.input": "{\"report_id\": \"CBC-01\", \"report_type\": \"CBC\", \"source\": \"synthetic\", \"operation\": \"local-extraction\"}",
+        "langfuse.observation.type": "span",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"total_markers\": 7, \"normal\": 5, \"high\": 1, \"low\": 1, \"unclassified\": 0}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "35.48",
+        "langfuse.observation.metadata.total_markers": 7,
+        "langfuse.observation.metadata.normal": 5,
+        "langfuse.observation.metadata.high": 1,
+        "langfuse.observation.metadata.low": 1,
+        "langfuse.observation.metadata.unclassified": 0
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "range-search",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0x1ddc404b983eae88",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x12ddd8e2ef287bc2",
+      "start_time": "2026-12-17T19:12:39.058846Z",
+      "end_time": "2026-12-17T19:12:39.058846Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"range-search\"}",
+        "langfuse.observation.type": "retriever",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"passages\": [\"med_chunk_020573@1953\", \"med_chunk_020585@1663\"]}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "0.84",
+        "langfuse.observation.metadata.passages": "[\"med_chunk_020573@1953\", \"med_chunk_020585@1663\"]"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "medlineplus",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0x8760b7dfafe46ba0",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xec9f4f5b0b4b3cb1",
+      "start_time": "2026-12-17T19:12:39.060445Z",
+      "end_time": "2026-12-17T19:12:39.062745Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.trace.metadata.langgraph_step": "2",
+        "langfuse.trace.metadata.langgraph_node": "explain",
+        "langfuse.trace.metadata.langgraph_triggers": "('branch:to:explain',)",
+        "langfuse.trace.metadata.langgraph_path": "('__pregel_pull', 'explain')",
+        "langfuse.trace.metadata.langgraph_checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.trace.metadata.checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"medlineplus\"}",
+        "langfuse.observation.type": "chain",
+        "langfuse.observation.output": "{\"passages\": [\"med_chunk_000178@1147\"]}"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "reference-search",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0xec9f4f5b0b4b3cb1",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x12ddd8e2ef287bc2",
+      "start_time": "2026-12-17T19:12:39.058846Z",
+      "end_time": "2026-12-17T19:12:39.062745Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"reference-search\"}",
+        "langfuse.trace.metadata.langgraph_step": "2",
+        "langfuse.trace.metadata.langgraph_node": "explain",
+        "langfuse.trace.metadata.langgraph_triggers": "('branch:to:explain',)",
+        "langfuse.trace.metadata.langgraph_path": "('__pregel_pull', 'explain')",
+        "langfuse.trace.metadata.langgraph_checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.trace.metadata.checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.observation.type": "retriever",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"passages\": [\"med_chunk_000178@1147\"]}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "2.9",
+        "langfuse.observation.metadata.passages": "[\"med_chunk_000178@1147\"]"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "medlineplus",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0xdd95e2233e80ee10",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x3704de0538a27cb8",
+      "start_time": "2026-12-17T19:12:39.062745Z",
+      "end_time": "2026-12-17T19:12:39.064138Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.trace.metadata.langgraph_step": "2",
+        "langfuse.trace.metadata.langgraph_node": "explain",
+        "langfuse.trace.metadata.langgraph_triggers": "('branch:to:explain',)",
+        "langfuse.trace.metadata.langgraph_path": "('__pregel_pull', 'explain')",
+        "langfuse.trace.metadata.langgraph_checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.trace.metadata.checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"medlineplus\"}",
+        "langfuse.observation.type": "chain",
+        "langfuse.observation.output": "{\"passages\": [\"med_chunk_000360@1289\"]}"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "reference-search",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0x3704de0538a27cb8",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x12ddd8e2ef287bc2",
+      "start_time": "2026-12-17T19:12:39.062745Z",
+      "end_time": "2026-12-17T19:12:39.064138Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"reference-search\"}",
+        "langfuse.trace.metadata.langgraph_step": "2",
+        "langfuse.trace.metadata.langgraph_node": "explain",
+        "langfuse.trace.metadata.langgraph_triggers": "('branch:to:explain',)",
+        "langfuse.trace.metadata.langgraph_path": "('__pregel_pull', 'explain')",
+        "langfuse.trace.metadata.langgraph_checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.trace.metadata.checkpoint_ns": "explain:eb9918ec-55bd-c3ea-afdb-1c4914033da5",
+        "langfuse.observation.type": "retriever",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"passages\": [\"med_chunk_000360@1289\"]}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "0.86",
+        "langfuse.observation.metadata.passages": "[\"med_chunk_000360@1289\"]"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "grounded-summary",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0x12ddd8e2ef287bc2",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xbd4f82a809d9152e",
+      "start_time": "2026-12-17T19:12:39.057497Z",
+      "end_time": "2026-12-17T19:12:39.064138Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"grounded-summary\", \"total_markers\": 7, \"normal\": 5, \"high\": 1, \"low\": 1, \"unclassified\": 0}",
+        "langfuse.observation.type": "chain",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"generated\": 0, \"excerpt\": 2, \"gap\": 0, \"outage\": 0}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "5.65",
+        "langfuse.observation.metadata.generated": 0,
+        "langfuse.observation.metadata.excerpt": 2,
+        "langfuse.observation.metadata.gap": 0,
+        "langfuse.observation.metadata.outage": 0
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "report-explainer",
+      "context": {
+        "trace_id": "0x8284ccca1c21c2c83a000109e8d8d144",
+        "span_id": "0xbd4f82a809d9152e",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": null,
+      "start_time": "2026-12-17T19:12:39.016132Z",
+      "end_time": "2026-12-17T19:12:39.064138Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "langfuse.internal.is_app_root": true,
+        "langfuse.observation.input": "{\"report_id\": \"CBC-01\", \"report_type\": \"CBC\", \"source\": \"synthetic\"}",
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "report"
+        ],
+        "langfuse.observation.type": "chain",
+        "langfuse.observation.output": "{\"total_markers\": 7, \"normal\": 5, \"high\": 1, \"low\": 1, \"unclassified\": 0}"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "local-intent",
+      "context": {
+        "trace_id": "0x371ff59113a630ba0725fb6bc4eb6d10",
+        "span_id": "0x5a2dc7b012204670",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xa0bcb5adafe650b6",
+      "start_time": "2026-12-17T19:12:39.097254Z",
+      "end_time": "2026-12-17T19:12:39.097254Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "safety_refusal"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"local-intent\"}",
+        "langfuse.observation.type": "guardrail",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"status\": \"safety_refusal\"}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "0.15",
+        "langfuse.observation.metadata.status": "safety_refusal"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "report-explainer",
+      "context": {
+        "trace_id": "0x371ff59113a630ba0725fb6bc4eb6d10",
+        "span_id": "0xa0bcb5adafe650b6",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": null,
+      "start_time": "2026-12-17T19:12:39.097254Z",
+      "end_time": "2026-12-17T19:12:39.097254Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "langfuse.internal.is_app_root": true,
+        "langfuse.observation.input": "{\"report_id\": \"CBC-01\", \"report_type\": \"CBC\", \"source\": \"synthetic\", \"operation\": \"chat\"}",
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "safety_refusal"
+        ],
+        "langfuse.observation.type": "chain",
+        "langfuse.observation.output": "{\"status\": \"safety_refusal\"}"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "local-intent",
+      "context": {
+        "trace_id": "0xf798a1e95e8e9e07b7bdaf130d712679",
+        "span_id": "0x51906e10854592a3",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x082ea07eb63f5afa",
+      "start_time": "2026-12-17T19:12:39.138758Z",
+      "end_time": "2026-12-17T19:12:39.138758Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "chat"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"local-intent\"}",
+        "langfuse.observation.type": "guardrail",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"status\": \"allowed\"}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "0.15",
+        "langfuse.observation.metadata.status": "allowed"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "medlineplus",
+      "context": {
+        "trace_id": "0xf798a1e95e8e9e07b7bdaf130d712679",
+        "span_id": "0x7920bd64c6aa4e1e",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xe05f2b01472fe2ef",
+      "start_time": "2026-12-17T19:12:39.138758Z",
+      "end_time": "2026-12-17T19:12:39.139794Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "chat"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"medlineplus\"}",
+        "langfuse.observation.type": "chain",
+        "langfuse.observation.output": "{\"passages\": [\"med_chunk_000178@1147\"]}"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "reference-search",
+      "context": {
+        "trace_id": "0xf798a1e95e8e9e07b7bdaf130d712679",
+        "span_id": "0xe05f2b01472fe2ef",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x082ea07eb63f5afa",
+      "start_time": "2026-12-17T19:12:39.138758Z",
+      "end_time": "2026-12-17T19:12:39.139794Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "chat"
+        ],
+        "langfuse.observation.input": "{\"operation\": \"reference-search\"}",
+        "langfuse.observation.type": "retriever",
+        "langfuse.observation.output": "{\"input_tokens\": 0, \"output_tokens\": 0, \"passages\": [\"med_chunk_000178@1147\"]}",
+        "langfuse.observation.metadata.input_tokens": 0,
+        "langfuse.observation.metadata.output_tokens": 0,
+        "langfuse.observation.metadata.latency_ms": "0.7",
+        "langfuse.observation.metadata.passages": "[\"med_chunk_000178@1147\"]"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "report-explainer",
+      "context": {
+        "trace_id": "0xf798a1e95e8e9e07b7bdaf130d712679",
+        "span_id": "0x082ea07eb63f5afa",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": null,
+      "start_time": "2026-12-17T19:12:39.137759Z",
+      "end_time": "2026-12-17T19:12:39.139794Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "langfuse.internal.is_app_root": true,
+        "langfuse.observation.input": "{\"report_id\": \"CBC-01\", \"report_type\": \"CBC\", \"source\": \"synthetic\", \"operation\": \"chat\"}",
+        "session.id": "ade78d482ee5453e8e73d0f0f2413513",
+        "langfuse.version": "1.2",
+        "langfuse.trace.tags": [
+          "lab-report",
+          "chat"
+        ],
+        "langfuse.observation.type": "chain",
+        "langfuse.observation.output": "{\"status\": \"excerpt\"}"
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.1",
+          "service.instance.id": "cc83279b-a5ef-4291-aacf-8893804cbc16",
+          "service.name": "unknown_service:python.exe"
+        },
+        "schema_url": ""
+      }
+    }
+  ]
+}

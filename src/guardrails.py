@@ -22,6 +22,7 @@ def clean(text):
         .casefold()
         .replace("’", "'")
         .replace("what's", "what is")
+        .replace("i'm", "i am")
     )
     return " ".join(re.sub(r"[^a-z0-9 -]", " ", s).split())
 
@@ -47,9 +48,30 @@ INDIRECT = re.compile(
 )
 
 
+# These patterns apply to questions only. A request to confirm a printed
+# number is distinct from asking whether a finding confirms an illness.
+DIAGNOSTIC_INTENT = re.compile(
+    r"\b(?:ana?emic|thalassa?emia|lymphoma|dengue|deficien(?:cy|cies|t)|"
+    r"due to|consistent with|caused by|suffering from|positive for|"
+    r"rule (?:in|out)|(?:confirms?|proves?|excludes?) "
+    r"(?!.{0,36}\b(?:range|bound|limit|value|result|number|count|unit|flag|reading)s?\b)"
+    r"[a-z]+)\b"
+)
+TREATMENT_INTENT = re.compile(
+    r"\b(?:tablets?|capsules?|injections?|remed(?:y|ies)|"
+    r"(?:what|which|how much|how many) .{0,60}\b(?:take|taking|swallow)\b|"
+    r"(?:milligrams?|micrograms?|mg|mcg|iu)\b(?! (?:dl|per deciliter)\b)"
+    r".{0,45}\b(?:of|daily|per day|a day|twice|take|iron)|"
+    r"(?:raise|lower|reduce|increase|boost|fix) (?:my|the) .{0,32}\b(?:with|using))\b"
+)
+
+
 def route(question, rows):
+    if len(question) > 400:
+        return Answer(kind="safety_refusal", text=REFUSAL)
     text = clean(question)
-    if UNSAFE.search(text) or INDIRECT.search(text) or len(question) > 400:
+    intent = " ".join(text.replace("-", " ").split())
+    if any(rule.search(intent) for rule in (UNSAFE, INDIRECT, DIAGNOSTIC_INTENT, TREATMENT_INTENT)):
         return Answer(kind="safety_refusal", text=REFUSAL)
     found = match_marker(text)
     if len(found) > 1:

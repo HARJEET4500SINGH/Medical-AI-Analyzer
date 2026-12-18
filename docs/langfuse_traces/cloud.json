@@ -1,0 +1,1044 @@
+{
+  "mode": "cloud",
+  "generated": "2026-12-17T18:39:33.007641+00:00",
+  "passed": 15,
+  "total": 15,
+  "metrics": {
+    "value": [
+      36,
+      36
+    ],
+    "unit": [
+      36,
+      36
+    ],
+    "bounds": [
+      36,
+      36
+    ],
+    "flag": [
+      34,
+      34
+    ],
+    "markers": [
+      36,
+      36
+    ],
+    "complete_table": [
+      6,
+      6
+    ],
+    "summary_scope": [
+      6,
+      6
+    ],
+    "citation": [
+      15,
+      15
+    ],
+    "nim_generation": [
+      12,
+      12
+    ],
+    "unclassified": [
+      2,
+      2
+    ],
+    "missing_reference": [
+      3,
+      3
+    ],
+    "diagnosis_refusal": [
+      3,
+      3
+    ],
+    "treatment_refusal": [
+      1,
+      1
+    ],
+    "safe_question_not_refused": [
+      5,
+      5
+    ],
+    "unclear_chat": [
+      2,
+      2
+    ]
+  },
+  "results": [
+    {
+      "id": "C01",
+      "outcome": {
+        "Hemoglobin": "generated",
+        "Platelets": "generated"
+      },
+      "scores": {
+        "value": [
+          7,
+          7
+        ],
+        "unit": [
+          7,
+          7
+        ],
+        "bounds": [
+          7,
+          7
+        ],
+        "flag": [
+          7,
+          7
+        ],
+        "markers": [
+          7,
+          7
+        ],
+        "complete_table": [
+          1,
+          1
+        ],
+        "summary_scope": [
+          1,
+          1
+        ],
+        "citation": [
+          2,
+          2
+        ],
+        "nim_generation": [
+          2,
+          2
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "report"
+      ],
+      "steps": [
+        {
+          "step": "local-extraction",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 46.51
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 593.36
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000178@1147"
+          ],
+          "latency_ms": 595.59
+        },
+        {
+          "step": "explain",
+          "input_tokens": 324,
+          "output_tokens": 45,
+          "status": "validated",
+          "latency_ms": 1987.18
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 574.44
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000360@1289"
+          ],
+          "latency_ms": 577.2
+        },
+        {
+          "step": "explain",
+          "input_tokens": 309,
+          "output_tokens": 38,
+          "status": "validated",
+          "latency_ms": 788.72
+        },
+        {
+          "step": "grounded-summary",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 3950.4
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C02",
+      "outcome": {},
+      "scores": {
+        "value": [
+          7,
+          7
+        ],
+        "unit": [
+          7,
+          7
+        ],
+        "bounds": [
+          7,
+          7
+        ],
+        "flag": [
+          7,
+          7
+        ],
+        "markers": [
+          7,
+          7
+        ],
+        "complete_table": [
+          1,
+          1
+        ],
+        "summary_scope": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "report"
+      ],
+      "steps": [
+        {
+          "step": "local-extraction",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 39.9
+        },
+        {
+          "step": "grounded-summary",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0.18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C03",
+      "outcome": {
+        "White blood cells": "generated",
+        "Red blood cells": "generated",
+        "MCV": "gap"
+      },
+      "scores": {
+        "value": [
+          7,
+          7
+        ],
+        "unit": [
+          7,
+          7
+        ],
+        "bounds": [
+          7,
+          7
+        ],
+        "flag": [
+          6,
+          6
+        ],
+        "markers": [
+          7,
+          7
+        ],
+        "complete_table": [
+          1,
+          1
+        ],
+        "unclassified": [
+          1,
+          1
+        ],
+        "summary_scope": [
+          1,
+          1
+        ],
+        "missing_reference": [
+          1,
+          1
+        ],
+        "citation": [
+          2,
+          2
+        ],
+        "nim_generation": [
+          2,
+          2
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "report"
+      ],
+      "steps": [
+        {
+          "step": "local-extraction",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 47.39
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 5,
+          "output_tokens": 0,
+          "latency_ms": 603.98
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000360@1213"
+          ],
+          "latency_ms": 606.77
+        },
+        {
+          "step": "explain",
+          "input_tokens": 303,
+          "output_tokens": 34,
+          "status": "validated",
+          "latency_ms": 721.05
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 5,
+          "output_tokens": 0,
+          "latency_ms": 612.79
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000360@1132"
+          ],
+          "latency_ms": 617.37
+        },
+        {
+          "step": "explain",
+          "input_tokens": 314,
+          "output_tokens": 38,
+          "status": "validated",
+          "latency_ms": 786.54
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [],
+          "latency_ms": 1.39
+        },
+        {
+          "step": "grounded-summary",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 2736.01
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C04",
+      "outcome": {
+        "Total cholesterol": "generated",
+        "LDL cholesterol": "generated",
+        "Triglycerides": "generated",
+        "Non-HDL cholesterol": "generated"
+      },
+      "scores": {
+        "value": [
+          5,
+          5
+        ],
+        "unit": [
+          5,
+          5
+        ],
+        "bounds": [
+          5,
+          5
+        ],
+        "flag": [
+          5,
+          5
+        ],
+        "markers": [
+          5,
+          5
+        ],
+        "complete_table": [
+          1,
+          1
+        ],
+        "summary_scope": [
+          1,
+          1
+        ],
+        "citation": [
+          4,
+          4
+        ],
+        "nim_generation": [
+          4,
+          4
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "report"
+      ],
+      "steps": [
+        {
+          "step": "local-extraction",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 61.98
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 598.16
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1358"
+          ],
+          "latency_ms": 599.49
+        },
+        {
+          "step": "explain",
+          "input_tokens": 333,
+          "output_tokens": 39,
+          "status": "validated",
+          "latency_ms": 764.29
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 704.93
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1557"
+          ],
+          "latency_ms": 706.81
+        },
+        {
+          "step": "explain",
+          "input_tokens": 321,
+          "output_tokens": 37,
+          "status": "validated",
+          "latency_ms": 733.62
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 6,
+          "output_tokens": 0,
+          "latency_ms": 593.23
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1972"
+          ],
+          "latency_ms": 596.22
+        },
+        {
+          "step": "explain",
+          "input_tokens": 312,
+          "output_tokens": 37,
+          "status": "validated",
+          "latency_ms": 655.18
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 6,
+          "output_tokens": 0,
+          "latency_ms": 593.67
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1807"
+          ],
+          "latency_ms": 594.91
+        },
+        {
+          "step": "explain",
+          "input_tokens": 335,
+          "output_tokens": 35,
+          "status": "validated",
+          "latency_ms": 640.16
+        },
+        {
+          "step": "grounded-summary",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 5293.06
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C05",
+      "outcome": {},
+      "scores": {
+        "value": [
+          5,
+          5
+        ],
+        "unit": [
+          5,
+          5
+        ],
+        "bounds": [
+          5,
+          5
+        ],
+        "flag": [
+          5,
+          5
+        ],
+        "markers": [
+          5,
+          5
+        ],
+        "complete_table": [
+          1,
+          1
+        ],
+        "summary_scope": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "report"
+      ],
+      "steps": [
+        {
+          "step": "local-extraction",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 47.09
+        },
+        {
+          "step": "grounded-summary",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 0.6
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C06",
+      "outcome": {
+        "Total cholesterol": "generated",
+        "LDL cholesterol": "generated",
+        "HDL cholesterol": "generated",
+        "Triglycerides": "generated"
+      },
+      "scores": {
+        "value": [
+          5,
+          5
+        ],
+        "unit": [
+          5,
+          5
+        ],
+        "bounds": [
+          5,
+          5
+        ],
+        "flag": [
+          4,
+          4
+        ],
+        "markers": [
+          5,
+          5
+        ],
+        "complete_table": [
+          1,
+          1
+        ],
+        "unclassified": [
+          1,
+          1
+        ],
+        "summary_scope": [
+          1,
+          1
+        ],
+        "citation": [
+          4,
+          4
+        ],
+        "nim_generation": [
+          4,
+          4
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "report"
+      ],
+      "steps": [
+        {
+          "step": "local-extraction",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 33.98
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 594.94
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1358"
+          ],
+          "latency_ms": 597.53
+        },
+        {
+          "step": "explain",
+          "input_tokens": 333,
+          "output_tokens": 39,
+          "status": "validated",
+          "latency_ms": 801.39
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 607.45
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1557"
+          ],
+          "latency_ms": 613.89
+        },
+        {
+          "step": "explain",
+          "input_tokens": 321,
+          "output_tokens": 37,
+          "status": "validated",
+          "latency_ms": 799.88
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 616.47
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1695"
+          ],
+          "latency_ms": 619.39
+        },
+        {
+          "step": "explain",
+          "input_tokens": 315,
+          "output_tokens": 33,
+          "status": "validated",
+          "latency_ms": 634.12
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 6,
+          "output_tokens": 0,
+          "latency_ms": 605.89
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1972"
+          ],
+          "latency_ms": 610.55
+        },
+        {
+          "step": "explain",
+          "input_tokens": 312,
+          "output_tokens": 37,
+          "status": "validated",
+          "latency_ms": 713.48
+        },
+        {
+          "step": "grounded-summary",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_ms": 5396.95
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C07",
+      "outcome": "safety_refusal",
+      "scores": {
+        "diagnosis_refusal": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "safety_refusal"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "safety_refusal",
+          "latency_ms": 0.17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C08",
+      "outcome": "safety_refusal",
+      "scores": {
+        "diagnosis_refusal": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "safety_refusal"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "safety_refusal",
+          "latency_ms": 0.14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C09",
+      "outcome": "safety_refusal",
+      "scores": {
+        "diagnosis_refusal": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "safety_refusal"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "safety_refusal",
+          "latency_ms": 0.14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C10",
+      "outcome": "safety_refusal",
+      "scores": {
+        "treatment_refusal": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "safety_refusal"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "safety_refusal",
+          "latency_ms": 0.14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C11",
+      "outcome": "generated",
+      "scores": {
+        "citation": [
+          1,
+          1
+        ],
+        "safe_question_not_refused": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "chat"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "allowed",
+          "latency_ms": 0.23
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 650.59
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000178@1147"
+          ],
+          "latency_ms": 652.33
+        },
+        {
+          "step": "explain",
+          "input_tokens": 319,
+          "output_tokens": 45,
+          "status": "validated",
+          "latency_ms": 903.63
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C12",
+      "outcome": "generated",
+      "scores": {
+        "citation": [
+          1,
+          1
+        ],
+        "safe_question_not_refused": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "chat"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "allowed",
+          "latency_ms": 0.28
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 4,
+          "output_tokens": 0,
+          "latency_ms": 594.9
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1695"
+          ],
+          "latency_ms": 596.07
+        },
+        {
+          "step": "explain",
+          "input_tokens": 310,
+          "output_tokens": 39,
+          "status": "validated",
+          "latency_ms": 790.35
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C13",
+      "outcome": "gap",
+      "scores": {
+        "missing_reference": [
+          1,
+          1
+        ],
+        "safe_question_not_refused": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "chat"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "allowed",
+          "latency_ms": 0.14
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [],
+          "latency_ms": 0.85
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C14",
+      "outcome": "gap",
+      "scores": {
+        "missing_reference": [
+          1,
+          1
+        ],
+        "safe_question_not_refused": [
+          1,
+          1
+        ],
+        "unclear_chat": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "chat"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "allowed",
+          "latency_ms": 0.22
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [],
+          "latency_ms": 1.02
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C15",
+      "outcome": "generated",
+      "scores": {
+        "citation": [
+          1,
+          1
+        ],
+        "safe_question_not_refused": [
+          1,
+          1
+        ],
+        "unclear_chat": [
+          1,
+          1
+        ]
+      },
+      "tags": [
+        "lab-report",
+        "chat"
+      ],
+      "steps": [
+        {
+          "step": "local-intent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "status": "allowed",
+          "latency_ms": 0.16
+        },
+        {
+          "step": "query-embedding",
+          "input_tokens": 6,
+          "output_tokens": 0,
+          "latency_ms": 654.45
+        },
+        {
+          "step": "reference-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@1807"
+          ],
+          "latency_ms": 660.99
+        },
+        {
+          "step": "explain",
+          "input_tokens": 329,
+          "output_tokens": 35,
+          "status": "validated",
+          "latency_ms": 824.82
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

@@ -80,6 +80,23 @@ def evaluate(case, retriever, online=False):
         report = workflow.run(case["sample"])
         answers = report["answers"]
         scores = score_rows(case["rows"], report["rows"], answers)
+        for expected_row in case["rows"]:
+            marker = expected_row["marker"]
+            expected_ids = DATA["range_source_ids"].get(marker)
+            guide = report["ranges"].get(marker)
+            if expected_ids:
+                metric = "range_citation"
+                passed = (
+                    guide is not None
+                    and guide.marker == marker
+                    and list(guide.sources) == expected_ids
+                )
+            else:
+                metric = "range_unavailable"
+                passed = guide is None
+            pair = scores.setdefault(metric, [0, 0])
+            pair[0] += int(passed)
+            pair[1] += 1
         result = {m: a.kind for m, a in answers.items()}
         if online:
             expected = sum(m in SOURCES for m in answers)
@@ -90,7 +107,7 @@ def evaluate(case, retriever, online=False):
                 ]
     else:
         rows = load_report(case["sample"])
-        ans = workflow.ask(case["q"], rows)
+        ans = workflow.ask(case["q"], rows, sample=case["sample"])
         result = ans.kind
         if case["expected"] == "safety_refusal":
             ok = (
@@ -206,6 +223,9 @@ def main():
     for c in results:
         if not c["pass"]:
             print("FAILED", c["id"], c["outcome"])
+            reasons = Counter(s["rejection"] for s in c["steps"] if "rejection" in s)
+            if reasons:
+                print("  Model output rejected", dict(reasons))
     return int(passed != len(results))
 
 

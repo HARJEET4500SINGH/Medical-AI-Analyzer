@@ -25,9 +25,11 @@ def run():
             pipe = Pipeline(Retriever(), telemetry.Trace(enabled=True))
             result = pipe.run("CBC-01")
             pipe.ask(
-                "My name is PrivateCanary, 11.2 g/dL. Is this a sign of lymphoma?", result["rows"]
+                "My name is PrivateCanary, 11.2 g/dL. Is this a sign of lymphoma?",
+                result["rows"],
+                sample="CBC-01",
             )
-            pipe.ask("What is hemoglobin?", result["rows"])
+            pipe.ask("What is hemoglobin?", result["rows"], sample="CBC-01")
             assert "safety_refusal" not in pipe.trace.tags
         client.flush()
         spans = memory.get_finished_spans()
@@ -37,9 +39,18 @@ def run():
             s in raw for s in ("PrivateCanary", "lymphoma", "11.2 g/dL", "12.0 - 16.0", "g/dL")
         )
         assert "safety_refusal" in raw and "med_chunk_000178" in raw
-        assert {"local-extraction", "medlineplus", "reference-search", "local-intent"} <= {
-            s.name for s in spans
-        }
+        for span in capture:
+            for field in ("input", "output"):
+                preview = json.loads(span["attributes"]["langfuse.observation." + field])
+                assert isinstance(preview, dict) and preview
+                assert telemetry.redact(data=preview) == preview
+        assert {
+            "local-extraction",
+            "medlineplus",
+            "reference-search",
+            "range-search",
+            "local-intent",
+        } <= {s.name for s in spans}
         return {
             "mode": "Langfuse SDK with in-memory span exporter, no cloud calls",
             "spans": capture,

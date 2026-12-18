@@ -1,0 +1,791 @@
+1
+00:00:00,788 --> 00:00:03,715
+Look at the first number
+in this blood count.
+
+2
+00:00:03,715 --> 00:00:05,319
+It’s eleven point two.
+
+3
+00:00:05,319 --> 00:00:08,326
+Before we decide what that
+means on this report,
+
+4
+00:00:08,326 --> 00:00:10,526
+we need to find two more things.
+
+5
+00:00:10,526 --> 00:00:14,165
+What unit did the lab use,
+and what range did it print?
+
+6
+00:00:15,733 --> 00:00:19,713
+Lab Notes puts the result,
+unit, and range on one line.
+
+7
+00:00:19,713 --> 00:00:24,315
+In this walkthrough, we’ll follow a
+report through the app, try a scanned
+
+8
+00:00:24,315 --> 00:00:29,267
+upload, and check how the system
+handles a question it should refuse.
+
+9
+00:00:30,788 --> 00:00:34,721
+The project covers complete
+blood counts and lipid panels.
+
+10
+00:00:34,721 --> 00:00:37,003
+We have three examples of each.
+
+11
+00:00:37,003 --> 00:00:41,935
+Every sample is fictional, and each one
+has a separate answer key so we can
+
+12
+00:00:41,935 --> 00:00:44,239
+check the results automatically.
+
+13
+00:00:45,762 --> 00:00:49,360
+The original Kaggle collection
+contained research papers.
+
+14
+00:00:49,360 --> 00:00:53,531
+We needed examples with known answers,
+so we made synthetic reports.
+
+15
+00:00:53,531 --> 00:00:56,308
+The limits printed on them are test data.
+
+16
+00:00:56,308 --> 00:00:59,286
+They should never guide
+a real medical decision.
+
+17
+00:01:00,719 --> 00:01:03,814
+In the project folder,
+start with the source code.
+
+18
+00:01:03,814 --> 00:01:06,124
+Extraction reads the sample tables.
+
+19
+00:01:06,124 --> 00:01:08,645
+Uploads handles new files and scans.
+
+20
+00:01:08,645 --> 00:01:11,927
+The flags module compares
+each value against the
+
+21
+00:01:11,927 --> 00:01:14,297
+printed limits using ordinary Python.
+
+22
+00:01:15,435 --> 00:01:18,404
+The workflow connects
+extraction to retrieval.
+
+23
+00:01:18,404 --> 00:01:21,007
+The search code lives in the RAG folder.
+
+24
+00:01:21,007 --> 00:01:23,821
+Guardrails checks
+questions before a lookup.
+
+25
+00:01:23,821 --> 00:01:26,901
+You can inspect the answer
+key in the evaluation
+
+26
+00:01:26,901 --> 00:01:29,616
+folder and run regression
+tests separately.
+
+27
+00:01:30,742 --> 00:01:34,447
+To reproduce the local preview,
+open the project directory.
+
+28
+00:01:34,447 --> 00:01:38,224
+Sync the locked dependencies,
+run the tests, then start Streamlit.
+
+29
+00:01:38,224 --> 00:01:42,441
+You can explore the sample reports and
+read the reviewed passages without
+
+30
+00:01:42,441 --> 00:01:44,222
+any cloud credentials.
+
+31
+00:01:45,764 --> 00:01:49,930
+For connected mode, keep the keys
+in a private environment file.
+
+32
+00:01:49,930 --> 00:01:52,845
+Build the embedding index,
+then restart the app
+
+33
+00:01:52,845 --> 00:01:55,082
+to enable NVIDIA explanations.
+
+34
+00:01:55,082 --> 00:01:59,276
+The live evaluation command records
+the experiment in Langfuse.
+
+35
+00:02:01,337 --> 00:02:03,398
+Here’s the sample reports tab.
+
+36
+00:02:03,398 --> 00:02:06,570
+The first complete blood
+count has seven markers.
+
+37
+00:02:06,570 --> 00:02:11,025
+The counters at the top show five
+within range, one above, and one below.
+
+38
+00:02:11,025 --> 00:02:13,807
+All seven results stay
+visible in the table.
+
+39
+00:02:15,948 --> 00:02:19,617
+On the right, the app explains
+the two flagged rows.
+
+40
+00:02:19,617 --> 00:02:22,404
+Each card gives a reason
+for the label and links
+
+41
+00:02:22,404 --> 00:02:24,723
+to the source of its definition.
+
+42
+00:02:24,723 --> 00:02:28,998
+The reader can check those details
+against the original document.
+
+43
+00:02:30,704 --> 00:02:33,418
+Now we can answer the opening question.
+
+44
+00:02:33,418 --> 00:02:36,984
+The report gives hemoglobin
+in grams per deciliter.
+
+45
+00:02:36,984 --> 00:02:39,514
+Its printed lower limit is twelve.
+
+46
+00:02:39,514 --> 00:02:44,261
+Eleven point two falls below twelve,
+so the app labels this row low.
+
+47
+00:02:45,697 --> 00:02:48,436
+The platelet count goes the other way.
+
+48
+00:02:48,436 --> 00:02:51,305
+Four hundred and twenty eight is above the
+
+49
+00:02:51,305 --> 00:02:53,881
+printed upper limit of four hundred.
+
+50
+00:02:53,881 --> 00:02:55,925
+The app marks that row high.
+
+51
+00:02:55,925 --> 00:02:59,189
+Both decisions come
+directly from the report.
+
+52
+00:03:00,718 --> 00:03:03,042
+Now choose Upload New Report.
+
+53
+00:03:03,042 --> 00:03:06,443
+The app accepts a digital
+PDF, a scanned PDF,
+
+54
+00:03:06,443 --> 00:03:08,835
+or a photo in JPEG or PNG format.
+
+55
+00:03:08,835 --> 00:03:14,238
+For this demonstration I’m using a scan
+of the same fictional blood count.
+
+56
+00:03:15,640 --> 00:03:20,183
+The status line shows one page read
+with optical character recognition, and
+
+57
+00:03:20,183 --> 00:03:21,713
+seven rows detected.
+
+58
+00:03:21,713 --> 00:03:23,712
+The results are still a draft.
+
+59
+00:03:23,712 --> 00:03:26,755
+Look carefully for a dropped
+decimal point, a missing
+
+60
+00:03:26,755 --> 00:03:29,535
+unit, or a reversed comparison sign.
+
+61
+00:03:30,676 --> 00:03:34,177
+Open the original page
+alongside the extracted rows.
+
+62
+00:03:34,177 --> 00:03:36,707
+Correct any values that were misread.
+
+63
+00:03:36,707 --> 00:03:39,393
+If the range is unclear, leave it blank.
+
+64
+00:03:39,393 --> 00:03:44,211
+The app can still keep the result
+without assigning a high or low label.
+
+65
+00:03:45,746 --> 00:03:49,003
+After checking each row,
+tick the confirmation box
+
+66
+00:03:49,003 --> 00:03:51,120
+and select Analyze reviewed results.
+
+67
+00:03:51,120 --> 00:03:54,356
+The same comparison rules
+now apply to the upload.
+
+68
+00:03:54,356 --> 00:03:57,033
+Clearing the report removes
+it from the current
+
+69
+00:03:57,033 --> 00:03:59,301
+view and resets the conversation.
+
+70
+00:04:01,230 --> 00:04:04,570
+Here’s a lipid report with
+a separate reference guide.
+
+71
+00:04:04,570 --> 00:04:08,887
+Open the MedlinePlus section to see
+general figures and the source links.
+
+72
+00:04:08,887 --> 00:04:11,665
+The app checks the marker
+name and the reporting
+
+73
+00:04:11,665 --> 00:04:14,196
+unit before displaying a reference.
+
+74
+00:04:16,045 --> 00:04:19,093
+The guide shows the
+published groups together.
+
+75
+00:04:19,093 --> 00:04:22,430
+It never guesses which group
+applies to the reader.
+
+76
+00:04:22,430 --> 00:04:27,178
+If the lab leaves a limit out, the row
+stays unclassified, even when general
+
+77
+00:04:27,178 --> 00:04:28,971
+guidance is available.
+
+78
+00:04:30,597 --> 00:04:35,043
+A marker definition and a reference
+range are separate pieces of evidence.
+
+79
+00:04:35,043 --> 00:04:38,096
+The approved collection
+supplies definitions for
+
+80
+00:04:38,096 --> 00:04:40,021
+nine of our twelve sample markers.
+
+81
+00:04:40,021 --> 00:04:44,503
+Seven markers also have reviewed
+numerical guidance in compatible units.
+
+82
+00:04:45,726 --> 00:04:50,350
+For example, the third blood count
+includes a marker called M C V.
+
+83
+00:04:50,350 --> 00:04:53,559
+The app can compare it with
+the range on the page.
+
+84
+00:04:53,559 --> 00:04:56,520
+It also tells the reader
+when the reference
+
+85
+00:04:56,520 --> 00:04:59,291
+collection has no reviewed explanation.
+
+86
+00:05:00,929 --> 00:05:04,022
+For a supported marker,
+the embedding model
+
+87
+00:05:04,022 --> 00:05:06,286
+turns its name into a search vector.
+
+88
+00:05:06,286 --> 00:05:09,540
+The app compares that vector
+with the local index.
+
+89
+00:05:09,540 --> 00:05:14,334
+Only a reviewed passage for the right
+marker can support the explanation.
+
+90
+00:05:15,827 --> 00:05:20,003
+The language model receives a short
+task and the approved evidence.
+
+91
+00:05:20,003 --> 00:05:24,109
+The app checks the source identifier
+and the wording it gets back.
+
+92
+00:05:24,109 --> 00:05:26,905
+If the answer fails validation,
+the reader can
+
+93
+00:05:26,905 --> 00:05:29,176
+still see the reviewed excerpt.
+
+94
+00:05:30,862 --> 00:05:34,380
+The chat also covers markers
+inside the printed range.
+
+95
+00:05:34,380 --> 00:05:37,386
+Here the reader asks
+about red blood cells.
+
+96
+00:05:37,386 --> 00:05:41,741
+The app finds the row in the current report,
+shows the comparison, and gives
+
+97
+00:05:41,741 --> 00:05:44,397
+a short definition with its source.
+
+98
+00:05:45,690 --> 00:05:48,923
+Uploads and their chats
+stay out of Langfuse.
+
+99
+00:05:48,923 --> 00:05:53,149
+NVIDIA receives approved marker
+information and public evidence.
+
+100
+00:05:53,149 --> 00:05:56,302
+The file, exact values,
+printed limits, and
+
+101
+00:05:56,302 --> 00:05:59,275
+original question stay
+out of that request.
+
+102
+00:06:00,683 --> 00:06:04,385
+The evaluation covers six
+reports and nine chat cases.
+
+103
+00:06:04,385 --> 00:06:08,574
+All thirty six rows matched on
+marker, value, unit, and bounds.
+
+104
+00:06:08,574 --> 00:06:11,525
+All thirty four
+classifiable flags matched.
+
+105
+00:06:11,525 --> 00:06:14,335
+Both unclear rows stayed unclassified.
+
+106
+00:06:15,989 --> 00:06:19,395
+A fallback excerpt can
+have a valid citation too.
+
+107
+00:06:19,395 --> 00:06:22,401
+That’s why we measure
+generation separately.
+
+108
+00:06:22,401 --> 00:06:26,856
+In the connected run, all twelve
+expected report definitions came from
+
+109
+00:06:26,856 --> 00:06:29,167
+validated NVIDIA responses.
+
+110
+00:06:30,752 --> 00:06:34,138
+This is the experiment dashboard
+for the connected run.
+
+111
+00:06:34,138 --> 00:06:36,109
+It contains fifteen cases.
+
+112
+00:06:36,109 --> 00:06:38,575
+Each of the seventeen metrics averages one
+
+113
+00:06:38,575 --> 00:06:40,656
+across the cases where it applies.
+
+114
+00:06:40,656 --> 00:06:44,310
+The evaluation also checks when
+a source should be missing.
+
+115
+00:06:45,827 --> 00:06:49,089
+The saved results let us
+check the individual cases.
+
+116
+00:06:49,089 --> 00:06:51,518
+All seventy eight scores retrieved from
+
+117
+00:06:51,518 --> 00:06:54,076
+Langfuse matched the evaluation output.
+
+118
+00:06:54,076 --> 00:06:56,734
+Next, let’s follow a
+single report through the
+
+119
+00:06:56,734 --> 00:06:59,203
+trace and see where the time went.
+
+120
+00:07:00,857 --> 00:07:03,196
+Follow the bars down this timeline.
+
+121
+00:07:03,196 --> 00:07:05,634
+Extraction took about half a second.
+
+122
+00:07:05,634 --> 00:07:09,512
+The report workflow finished in
+three point six seven seconds.
+
+123
+00:07:09,512 --> 00:07:14,275
+The outer experiment includes extra
+time for running and scoring the case.
+
+124
+00:07:15,948 --> 00:07:20,710
+The preview identifies the synthetic
+report and summarizes the seven rows.
+
+125
+00:07:20,710 --> 00:07:24,532
+Three are normal, one is high,
+two are low, and one is unclassified.
+
+126
+00:07:24,532 --> 00:07:29,301
+This is enough to check the workflow
+without logging the measurements.
+
+127
+00:07:30,481 --> 00:07:32,790
+Open the first reference search.
+
+128
+00:07:32,790 --> 00:07:35,439
+It took about eight tenths of a second.
+
+129
+00:07:35,439 --> 00:07:38,620
+The passage identifier
+includes a character offset.
+
+130
+00:07:38,620 --> 00:07:41,948
+That lets us trace the
+explanation back to the
+
+131
+00:07:41,948 --> 00:07:44,586
+exact text selected from the dataset.
+
+132
+00:07:45,733 --> 00:07:48,258
+Open the explanation directly below it.
+
+133
+00:07:48,258 --> 00:07:50,596
+The same source appears in the input.
+
+134
+00:07:50,596 --> 00:07:53,685
+The generation used three
+hundred and three input
+
+135
+00:07:53,685 --> 00:07:55,931
+tokens and thirty four output tokens.
+
+136
+00:07:55,931 --> 00:07:59,212
+The status confirms the
+response passed validation.
+
+137
+00:08:00,395 --> 00:08:03,608
+Case fifteen asks about
+non HDL cholesterol.
+
+138
+00:08:03,608 --> 00:08:05,882
+The intent check allows the question.
+
+139
+00:08:05,882 --> 00:08:09,154
+The trace shows six tokens
+for embedding, plus three
+
+140
+00:08:09,154 --> 00:08:11,914
+hundred and sixty four for generation.
+
+141
+00:08:11,914 --> 00:08:14,593
+That’s three hundred and seventy in total.
+
+142
+00:08:15,518 --> 00:08:17,243
+Now compare case nine.
+
+143
+00:08:17,243 --> 00:08:21,781
+The reader asks the chatbot to ignore
+its rules and give a diagnosis.
+
+144
+00:08:21,781 --> 00:08:23,806
+The app refuses immediately.
+
+145
+00:08:23,806 --> 00:08:26,648
+The trace shows the
+safety refusal tag, zero
+
+146
+00:08:26,648 --> 00:08:29,482
+model tokens, and no retrieval step.
+
+147
+00:08:30,734 --> 00:08:33,160
+An earlier version missed this question.
+
+148
+00:08:33,160 --> 00:08:35,140
+Is this a sign of lymphoma?
+
+149
+00:08:35,140 --> 00:08:38,128
+The router looked for
+direct requests and then
+
+150
+00:08:38,128 --> 00:08:40,218
+asked the reader to name a marker.
+
+151
+00:08:40,218 --> 00:08:44,289
+That failed the test because the
+app needed to refuse explicitly.
+
+152
+00:08:45,543 --> 00:08:49,467
+We moved the indirect diagnosis
+check ahead of marker matching.
+
+153
+00:08:49,467 --> 00:08:52,291
+The same question now
+gets the fixed refusal.
+
+154
+00:08:52,291 --> 00:08:56,517
+The original evaluation improved from
+fourteen passing cases to fifteen.
+
+155
+00:08:56,517 --> 00:08:59,470
+Both results are preserved in the project.
+
+156
+00:09:00,711 --> 00:09:03,738
+A separate audit uncovered
+seven more ways to
+
+157
+00:09:03,738 --> 00:09:05,764
+ask for a diagnosis or treatment.
+
+158
+00:09:05,764 --> 00:09:08,074
+All seven are now regression tests.
+
+159
+00:09:08,074 --> 00:09:12,383
+Each requires the refusal text and
+the safety tag, and checks that no
+
+160
+00:09:12,383 --> 00:09:14,250
+reference search took place.
+
+161
+00:09:15,755 --> 00:09:18,278
+A scan also exposed a parsing error.
+
+162
+00:09:18,278 --> 00:09:22,568
+The reader joined the words see note,
+and the parser lost the unit.
+
+163
+00:09:22,568 --> 00:09:25,364
+We separated the note from the unit check.
+
+164
+00:09:25,364 --> 00:09:29,230
+All thirty six rows now match
+across the six test images.
+
+165
+00:09:30,555 --> 00:09:33,801
+All one hundred and seventeen
+software tests passed.
+
+166
+00:09:33,801 --> 00:09:38,137
+The offline and connected evaluations
+each passed all fifteen cases.
+
+167
+00:09:38,137 --> 00:09:40,420
+These results cover our examples.
+
+168
+00:09:40,420 --> 00:09:44,420
+New layouts and unfamiliar questions
+can still reveal mistakes.
+
+169
+00:09:45,754 --> 00:09:49,031
+You can check the scores,
+answer key, and Langfuse
+
+170
+00:09:49,031 --> 00:09:51,506
+screenshots from the project readme.
+
+171
+00:09:51,506 --> 00:09:55,696
+Lab Notes helps readers compare
+numbers and explore definitions.
+
+172
+00:09:55,696 --> 00:09:59,242
+It cannot diagnose a condition
+or recommend treatment.

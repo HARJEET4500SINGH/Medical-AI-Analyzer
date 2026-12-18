@@ -12,6 +12,7 @@ from src import config
 from src.extraction import sample_path, samples
 from src.rag.retriever import Retriever
 from src.telemetry import Trace
+from src.upload_ui import reset_upload, upload
 from src.workflow import Pipeline
 
 st.set_page_config(page_title="Lab Notes · Report explorer", page_icon="🧪", layout="wide")
@@ -61,36 +62,58 @@ def panel(key):
 
 
 html(
-    """<div class="brand"><span class="mark">✳</span> Lab Notes <span class="cap">Synthetic reports · Education only</span></div>"""
+    """<div class="brand"><span class="mark">✳</span> Lab Notes <span class="cap">Report explorer · Education only</span></div>"""
 )
-a, b = st.columns([1.5, 1], vertical_alignment="center")
-with b:
-    sample = st.selectbox(
-        "Sample report",
-        list(samples()),
-        format_func=lambda s: f"{s}   ·   {panel(s)}",
-        key="picker",
-    )
-with a:
-    html(f'<div class="title">{panel(sample)}</div>')
-    st.caption("Read every result against the limits printed in this sample.")
+source = st.segmented_control(
+    "Report source",
+    ["Sample reports", "Upload New Report"],
+    default="Sample reports",
+    selection_mode="single",
+    on_change=reset_upload,
+    label_visibility="collapsed",
+    key="source",
+)
+uploaded = source == "Upload New Report"
 available = bool(config.KEY and config.INDEX.exists())
-options = st.columns([1.5, 1], vertical_alignment="center")
-with options[1]:
-    st.download_button(
-        "Download sample PDF",
-        sample_path(sample).read_bytes(),
-        file_name=sample + ".pdf",
-        mime="application/pdf",
-        width="stretch",
+if uploaded:
+    checked, live, identity = upload(available)
+    sample = None
+    key = ("upload", identity, live)
+    st.caption(
+        "Reviewed upload · "
+        + ("NVIDIA NIM explanations enabled" if live else "Local analysis · Cloud services off")
     )
-with options[0]:
-    if available:
-        live = st.toggle("NVIDIA NIM explanations", value=True)
-    else:
-        live = False
-        st.caption("Local preview · Reviewed MedlinePlus excerpts · NVIDIA generation off")
-key = (sample, live)
+else:
+    if source is None:
+        st.info("Choose a report source above.")
+        st.stop()
+    a, b = st.columns([1.5, 1], vertical_alignment="center")
+    with b:
+        sample = st.selectbox(
+            "Sample report",
+            list(samples()),
+            format_func=lambda s: f"{s}   ·   {panel(s)}",
+            key="picker",
+        )
+    with a:
+        html(f'<div class="title">{panel(sample)}</div>')
+        st.caption("Synthetic teaching report · Compare each value with its printed limits.")
+    options = st.columns([1.5, 1], vertical_alignment="center")
+    with options[1]:
+        st.download_button(
+            "Download sample PDF",
+            sample_path(sample).read_bytes(),
+            file_name=sample + ".pdf",
+            mime="application/pdf",
+            width="stretch",
+        )
+    with options[0]:
+        if available:
+            live = st.toggle("NVIDIA NIM explanations", value=True, key="sample_live")
+        else:
+            live = False
+            st.caption("Local preview · Reviewed MedlinePlus excerpts · NVIDIA generation off")
+    key = ("sample", sample, live)
 if st.session_state.get("active") != key:
     st.session_state.history = []
     st.session_state.sid = uuid4().hex
@@ -100,15 +123,21 @@ retriever = Retriever(live)
 
 
 def pipeline():
-    return Pipeline(retriever, Trace(enabled=live and config.LF, session=st.session_state.sid))
+    return Pipeline(
+        retriever, Trace(enabled=live and config.LF and not uploaded, session=st.session_state.sid)
+    )
 
 
 if "report" not in st.session_state:
     try:
         with st.spinner("Checking the report and looking up sources…"):
-            st.session_state.report = pipeline().run(sample)
+            st.session_state.report = (
+                pipeline().reviewed(checked) if uploaded else pipeline().run(sample)
+            )
     except (OSError, ValueError):
-        st.error("The report could not be verified. Check the sample manifest and try again.")
+        st.error(
+            "The report or reference data could not be verified. Check the local files and try again."
+        )
         st.stop()
 report = st.session_state.report
 rows = report["rows"]
@@ -142,6 +171,10 @@ with left:
             + f"<td>{badge(r.flag)}</td></tr>"
         )
     html(table + "</tbody></table></div>")
+    if uploaded:
+        for r in rows:
+            if r.flag == "Unclassified":
+                st.caption(f"{r.marker} · {r.reason}")
     st.caption(
         "Normal means within the printed limits. An unclear or missing range stays unclassified."
     )
@@ -159,30 +192,57 @@ with right:
                 st.caption("Check NVIDIA access and the index, or use local preview.")
             if live and ans.kind == "excerpt":
                 st.caption("Showing the source excerpt after an output check.")
+with st.expander("MedlinePlus reference ranges · General guidance"):
+    st.caption(
+        "These general figures are for education. Your flags use only the printed report ranges. "
+        "No age or sex is inferred. A missing report range stays unclassified."
+    )
+    missing = []
+    for row in rows:
+        guide = report.get("ranges", {}).get(row.marker)
+        if guide is None:
+            missing.append(row.marker)
+            continue
+        html(
+            f'<div class="explain"><strong>{escape(guide.marker)}</strong>'
+            f'<div class="reason">{escape(guide.guidance)}</div>'
+            f'<a class="ref" href="{escape(guide.url)}" target="_blank" rel="noopener noreferrer">'
+            "MedlinePlus · Range source ↗</a></div>"
+        )
+    if missing:
+        st.caption("No reviewed range for the reported marker and unit · " + ", ".join(missing))
 with st.container(border=True):
     st.subheader("Ask about this report", anchor=False)
     st.caption(
-        f"Try “What is {rows[0].marker.lower()}?” or “Why is this high?”   ·   No diagnosis or treatment advice."
+        f"Try “What is {rows[0].marker.lower()}?” or “What is the reference range for {rows[0].marker.lower()}?”   ·   No diagnosis or treatment advice."
     )
-    if q := st.chat_input("Ask about a marker in this sample", max_chars=400, key="ask-" + sample):
-        ans = pipeline().ask(q, rows)
+    if q := st.chat_input(
+        "Ask about a marker in this report", max_chars=400, key="ask-" + st.session_state.sid
+    ):
+        ans = pipeline().ask(q, rows, sample=sample)
         st.session_state.history.append((q, ans))
     for q, ans in st.session_state.history:
         with st.chat_message("user"):
             st.text(q)
         with st.chat_message("assistant"):
-            st.write(ans.text)
+            st.text(ans.text)
             if ans.sources:
                 html(links(ans))
+            if ans.range_reference:
+                st.markdown(f"[MedlinePlus · Range source ↗]({ans.range_reference.url})")
 with st.expander("Sources, privacy and limitations"):
     st.write(
-        "These fictional reports test software. They do not provide clinical reference values. This app cannot diagnose or recommend treatment."
+        "The built-in samples are fictional. Check uploaded results against your original. This app cannot diagnose or recommend treatment."
     )
     st.write(
-        "The PDF, measurements, reference limits and typed questions stay local. Live NVIDIA requests use approved public passages, marker names and optional high or low labels. Only the current sample is in scope."
+        "The PDF, measurements, reference limits and typed questions stay local. Live NVIDIA requests use approved public passages, marker names and optional high or low labels. Only the current report is in scope."
     )
     st.caption(
         "Reference collection · MedlinePlus, National Library of Medicine, via WhiteGlove January 2025. The National Library of Medicine does not endorse this app."
     )
-    st.caption("Langfuse tracing configured" if live and config.LF else "Cloud tracing off")
+    st.caption(
+        "Langfuse sample previews show the sample ID, panel, flag counts and chat outcomes. Questions and answers stay out of traces."
+        if live and config.LF and not uploaded
+        else "Cloud tracing off"
+    )
     st.json([x.model_dump() for x in rows], expanded=False)

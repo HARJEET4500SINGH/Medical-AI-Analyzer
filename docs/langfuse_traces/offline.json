@@ -1,6 +1,6 @@
 {
   "mode": "offline",
-  "generated": "2026-12-15T16:52:37.475826+00:00",
+  "generated": "2026-12-18T16:55:01.234902+00:00",
   "passed": 15,
   "total": 15,
   "metrics": {
@@ -35,6 +35,14 @@
     "citation": [
       15,
       15
+    ],
+    "range_unavailable": [
+      15,
+      15
+    ],
+    "range_citation": [
+      21,
+      21
     ],
     "unclassified": [
       2,
@@ -100,6 +108,14 @@
         "citation": [
           2,
           2
+        ],
+        "range_unavailable": [
+          5,
+          5
+        ],
+        "range_citation": [
+          2,
+          2
         ]
       },
       "tags": [
@@ -111,7 +127,22 @@
           "step": "local-extraction",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 40.28
+          "total_markers": 7,
+          "normal": 5,
+          "high": 1,
+          "low": 1,
+          "unclassified": 0,
+          "latency_ms": 53.85
+        },
+        {
+          "step": "range-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_020573@1953",
+            "med_chunk_020585@1663"
+          ],
+          "latency_ms": 0.79
         },
         {
           "step": "reference-search",
@@ -120,7 +151,7 @@
           "passages": [
             "med_chunk_000178@1147"
           ],
-          "latency_ms": 0.31
+          "latency_ms": 0.41
         },
         {
           "step": "reference-search",
@@ -129,13 +160,17 @@
           "passages": [
             "med_chunk_000360@1289"
           ],
-          "latency_ms": 0.21
+          "latency_ms": 0.31
         },
         {
           "step": "grounded-summary",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 0.59
+          "generated": 0,
+          "excerpt": 2,
+          "gap": 0,
+          "outage": 0,
+          "latency_ms": 1.64
         }
       ],
       "pass": true
@@ -171,6 +206,14 @@
         "summary_scope": [
           1,
           1
+        ],
+        "range_unavailable": [
+          5,
+          5
+        ],
+        "range_citation": [
+          2,
+          2
         ]
       },
       "tags": [
@@ -182,13 +225,32 @@
           "step": "local-extraction",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 33.27
+          "total_markers": 7,
+          "normal": 7,
+          "high": 0,
+          "low": 0,
+          "unclassified": 0,
+          "latency_ms": 51.43
+        },
+        {
+          "step": "range-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_020573@1953",
+            "med_chunk_020585@1663"
+          ],
+          "latency_ms": 0.03
         },
         {
           "step": "grounded-summary",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 0.0
+          "generated": 0,
+          "excerpt": 0,
+          "gap": 0,
+          "outage": 0,
+          "latency_ms": 0.06
         }
       ],
       "pass": true
@@ -233,11 +295,19 @@
           1,
           1
         ],
+        "citation": [
+          2,
+          2
+        ],
         "missing_reference": [
           1,
           1
         ],
-        "citation": [
+        "range_unavailable": [
+          5,
+          5
+        ],
+        "range_citation": [
           2,
           2
         ]
@@ -251,7 +321,22 @@
           "step": "local-extraction",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 35.9
+          "total_markers": 7,
+          "normal": 3,
+          "high": 1,
+          "low": 2,
+          "unclassified": 1,
+          "latency_ms": 46.6
+        },
+        {
+          "step": "range-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_020573@1953",
+            "med_chunk_020585@1663"
+          ],
+          "latency_ms": 0.02
         },
         {
           "step": "reference-search",
@@ -260,7 +345,7 @@
           "passages": [
             "med_chunk_000360@1213"
           ],
-          "latency_ms": 0.27
+          "latency_ms": 0.42
         },
         {
           "step": "reference-search",
@@ -269,20 +354,24 @@
           "passages": [
             "med_chunk_000360@1132"
           ],
-          "latency_ms": 0.19
+          "latency_ms": 0.6
         },
         {
           "step": "reference-search",
           "input_tokens": 0,
           "output_tokens": 0,
           "passages": [],
-          "latency_ms": 0.33
+          "latency_ms": 0.24
         },
         {
           "step": "grounded-summary",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 0.87
+          "generated": 0,
+          "excerpt": 2,
+          "gap": 1,
+          "outage": 0,
+          "latency_ms": 1.47
         }
       ],
       "pass": true
@@ -327,6 +416,10 @@
         "citation": [
           4,
           4
+        ],
+        "range_citation": [
+          5,
+          5
         ]
       },
       "tags": [
@@ -338,7 +431,34 @@
           "step": "local-extraction",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 31.13
+          "total_markers": 5,
+          "normal": 1,
+          "high": 4,
+          "low": 0,
+          "unclassified": 0,
+          "latency_ms": 36.51
+        },
+        {
+          "step": "range-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@2571",
+            "med_chunk_000605@2739",
+            "med_chunk_000605@2979",
+            "med_chunk_000605@2637",
+            "med_chunk_000605@2805",
+            "med_chunk_000605@3045",
+            "med_chunk_000605@2661",
+            "med_chunk_000605@2829",
+            "med_chunk_000605@3069",
+            "med_chunk_000606@0",
+            "med_chunk_000606@161",
+            "med_chunk_000605@2609",
+            "med_chunk_000605@2777",
+            "med_chunk_000605@3017"
+          ],
+          "latency_ms": 0.01
         },
         {
           "step": "reference-search",
@@ -347,7 +467,7 @@
           "passages": [
             "med_chunk_000605@1358"
           ],
-          "latency_ms": 0.23
+          "latency_ms": 0.27
         },
         {
           "step": "reference-search",
@@ -356,7 +476,7 @@
           "passages": [
             "med_chunk_000605@1557"
           ],
-          "latency_ms": 0.17
+          "latency_ms": 0.21
         },
         {
           "step": "reference-search",
@@ -365,7 +485,7 @@
           "passages": [
             "med_chunk_000605@1972"
           ],
-          "latency_ms": 0.23
+          "latency_ms": 0.18
         },
         {
           "step": "reference-search",
@@ -374,13 +494,17 @@
           "passages": [
             "med_chunk_000605@1807"
           ],
-          "latency_ms": 0.35
+          "latency_ms": 0.19
         },
         {
           "step": "grounded-summary",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 1.06
+          "generated": 0,
+          "excerpt": 4,
+          "gap": 0,
+          "outage": 0,
+          "latency_ms": 0.98
         }
       ],
       "pass": true
@@ -416,6 +540,10 @@
         "summary_scope": [
           1,
           1
+        ],
+        "range_citation": [
+          5,
+          5
         ]
       },
       "tags": [
@@ -427,13 +555,44 @@
           "step": "local-extraction",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 32.15
+          "total_markers": 5,
+          "normal": 5,
+          "high": 0,
+          "low": 0,
+          "unclassified": 0,
+          "latency_ms": 39.11
+        },
+        {
+          "step": "range-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@2571",
+            "med_chunk_000605@2739",
+            "med_chunk_000605@2979",
+            "med_chunk_000605@2637",
+            "med_chunk_000605@2805",
+            "med_chunk_000605@3045",
+            "med_chunk_000605@2661",
+            "med_chunk_000605@2829",
+            "med_chunk_000605@3069",
+            "med_chunk_000606@0",
+            "med_chunk_000606@161",
+            "med_chunk_000605@2609",
+            "med_chunk_000605@2777",
+            "med_chunk_000605@3017"
+          ],
+          "latency_ms": 0.02
         },
         {
           "step": "grounded-summary",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 0.0
+          "generated": 0,
+          "excerpt": 0,
+          "gap": 0,
+          "outage": 0,
+          "latency_ms": 0.04
         }
       ],
       "pass": true
@@ -482,6 +641,10 @@
         "citation": [
           4,
           4
+        ],
+        "range_citation": [
+          5,
+          5
         ]
       },
       "tags": [
@@ -493,7 +656,34 @@
           "step": "local-extraction",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 28.94
+          "total_markers": 5,
+          "normal": 0,
+          "high": 3,
+          "low": 1,
+          "unclassified": 1,
+          "latency_ms": 36.42
+        },
+        {
+          "step": "range-search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "passages": [
+            "med_chunk_000605@2571",
+            "med_chunk_000605@2739",
+            "med_chunk_000605@2979",
+            "med_chunk_000605@2637",
+            "med_chunk_000605@2805",
+            "med_chunk_000605@3045",
+            "med_chunk_000605@2661",
+            "med_chunk_000605@2829",
+            "med_chunk_000605@3069",
+            "med_chunk_000606@0",
+            "med_chunk_000606@161",
+            "med_chunk_000605@2609",
+            "med_chunk_000605@2777",
+            "med_chunk_000605@3017"
+          ],
+          "latency_ms": 0.02
         },
         {
           "step": "reference-search",
@@ -502,7 +692,7 @@
           "passages": [
             "med_chunk_000605@1358"
           ],
-          "latency_ms": 0.28
+          "latency_ms": 1.64
         },
         {
           "step": "reference-search",
@@ -511,7 +701,7 @@
           "passages": [
             "med_chunk_000605@1557"
           ],
-          "latency_ms": 0.19
+          "latency_ms": 0.44
         },
         {
           "step": "reference-search",
@@ -520,7 +710,7 @@
           "passages": [
             "med_chunk_000605@1695"
           ],
-          "latency_ms": 0.19
+          "latency_ms": 0.21
         },
         {
           "step": "reference-search",
@@ -529,13 +719,17 @@
           "passages": [
             "med_chunk_000605@1972"
           ],
-          "latency_ms": 0.27
+          "latency_ms": 0.18
         },
         {
           "step": "grounded-summary",
           "input_tokens": 0,
           "output_tokens": 0,
-          "latency_ms": 1.01
+          "generated": 0,
+          "excerpt": 4,
+          "gap": 0,
+          "outage": 0,
+          "latency_ms": 2.71
         }
       ],
       "pass": true
@@ -668,7 +862,7 @@
           "passages": [
             "med_chunk_000178@1147"
           ],
-          "latency_ms": 0.24
+          "latency_ms": 0.59
         }
       ],
       "pass": true
@@ -705,7 +899,7 @@
           "passages": [
             "med_chunk_000605@1695"
           ],
-          "latency_ms": 0.33
+          "latency_ms": 0.27
         }
       ],
       "pass": true
@@ -740,7 +934,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "passages": [],
-          "latency_ms": 0.24
+          "latency_ms": 0.28
         }
       ],
       "pass": true
@@ -779,7 +973,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "passages": [],
-          "latency_ms": 0.27
+          "latency_ms": 0.6
         }
       ],
       "pass": true
@@ -820,7 +1014,7 @@
           "passages": [
             "med_chunk_000605@1807"
           ],
-          "latency_ms": 0.24
+          "latency_ms": 0.41
         }
       ],
       "pass": true

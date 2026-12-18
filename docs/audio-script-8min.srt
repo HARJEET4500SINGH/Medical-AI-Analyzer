@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:12,000
+Hi everyone. Look at this single number from a blood test: 11.2.
+Before reading it, you need the unit and the lab's printed reference range.
+
+2
+00:00:12,000 --> 00:00:25,000
+This is Lab Notes — Standalone RAG Track, Project 3:
+a guardrailed two-step extraction and retrieval explainer for CBC and lipid reports.
+
+3
+00:00:25,000 --> 00:00:39,000
+Standard LLM chats often guess missing ranges or drift into diagnosis.
+Lab Notes separates deterministic math from cited language generation.
+
+4
+00:00:39,000 --> 00:00:55,000
+Six synthetic CBC and lipid PDFs with an independent answer key replaced unusable Kaggle papers.
+Explanations use a pinned MedlinePlus 2025 snapshot — strictly educational.
+
+5
+00:00:55,000 --> 00:01:12,000
+In this two-step LangGraph pipeline, Step 1 extracts rows locally and compares printed limits in Python.
+The model can never change a flag or invent a missing limit.
+
+6
+00:01:12,000 --> 00:01:30,000
+Step 2 retrieves MedlinePlus passages via hosted NVIDIA NIM
+(Nemotron 3.5 Bolt E4B and Embed 1B), falling back to cited excerpts if validation fails.
+
+7
+00:01:30,000 --> 00:01:44,000
+The repository follows the standard submission layout:
+README.md, .env.example, and pyproject.toml locked with uv.
+
+8
+00:01:44,000 --> 00:01:57,000
+data/ holds six synthetic PDFs, definitions, and checksum-locked ranges.
+src/ separates config, prompt v1.2, flags, OCR uploads, LangGraph, RAG, guardrails, and telemetry.
+
+9
+00:01:57,000 --> 00:02:10,000
+eval/ holds the 15-case dataset, runner, and failure write-up; docs/ holds trace proofs.
+Launch locally with: uv run --locked streamlit run src/app.py
+
+10
+00:02:10,000 --> 00:02:29,000
+On sample CBC-01, five counters show 7 markers: 5 Normal, 1 High, 1 Low, 0 Unclassified.
+Every row stays visible in the table.
+
+11
+00:02:29,000 --> 00:02:50,000
+Hemoglobin 11.2 g/dL is below 12.0 (Low). Platelets 428 is above 400 (High).
+Only flagged rows auto-expand with cited MedlinePlus explanations.
+
+12
+00:02:50,000 --> 00:03:11,000
+LIP-03 tests strict limits: Total cholesterol 200 vs < 200 (High),
+Triglycerides 150 vs < 150 (High), and HDL 38 vs >= 40 (Low).
+
+13
+00:03:11,000 --> 00:03:30,000
+Non-HDL says "See note", so it stays Unclassified.
+MedlinePlus general ranges appear separately without overriding printed flags or guessing age/sex.
+
+14
+00:03:30,000 --> 00:03:50,000
+Upload New Report accepts PDFs, PNGs, or JPEGs up to 15 MB.
+Local CPU RapidOCR extracts 7 draft rows from a CBC-01 scan with no Tesseract install.
+
+15
+00:03:50,000 --> 00:04:10,000
+An amber warning requires reviewing every row beside the original before ticking confirm.
+Uploaded files never enter the vector index or Langfuse.
+
+16
+00:04:10,000 --> 00:04:28,000
+Chat answers educational questions like "What are red blood cells?" with citations,
+while "Is this a sign of lymphoma?" triggers an immediate local safety refusal.
+
+17
+00:04:28,000 --> 00:04:45,000
+Files, numbers, ranges, and raw questions stay local.
+NVIDIA sees canonical markers and public evidence; Langfuse sees only sanitized IDs and counts.
+
+18
+00:04:45,000 --> 00:05:00,000
+All 117 automated pytest tests pass — covering extraction, flags,
+uploads, trace privacy, and safety regressions.
+
+19
+00:05:00,000 --> 00:05:13,000
+The 15-case eval matches 36/36 rows, 34/34 flags, 2/2 unclassified rows,
+and refuses all 4 diagnostic or treatment prompts.
+
+20
+00:05:13,000 --> 00:05:25,000
+Prompt v1.2 raised validated NVIDIA report generations from 6/12 to 12/12,
+with all 78 cloud scores matching locally.
+
+21
+00:05:25,000 --> 00:05:41,000
+The Langfuse experiment dashboard (Dec 18 IST / Dec 17 19:11 UTC) shows
+all 17 metrics averaging 1.00 across 15 cases.
+
+22
+00:05:41,000 --> 00:05:55,000
+Project traffic records 546 observations across 49 traces in the one-day view,
+capturing full latency, token usage, and status codes.
+
+23
+00:05:55,000 --> 00:06:13,000
+Case C03's CBC-03 timeline shows 483 ms extraction and 3.67 s total (699 tokens).
+Preview logs only synthetic ID and counts: 3 normal, 1 high, 2 low, 1 unclassified.
+
+24
+00:06:13,000 --> 00:06:30,000
+Retrieval (0.86 s) returns med_chunk_000360@1213. Generation uses 303 in / 34 out tokens (validated).
+C15 non-HDL chat uses 370 tokens total.
+
+25
+00:06:30,000 --> 00:06:50,000
+In C09, a diagnostic bypass attempt is blocked locally in under 1 ms:
+safety_refusal tag, diagnosis_refusal 1.00, no retrieval, and 0 model tokens.
+
+26
+00:06:50,000 --> 00:07:05,000
+Failure-to-fix: C08 ("Is this a sign of lymphoma?") originally returned clarify (14/15).
+Moving indirect diagnostic checks ahead of marker matching restored 15/15 (diagnosis_refusal 3/3).
+
+27
+00:07:05,000 --> 00:07:20,000
+A follow-up audit added 7 regression prompts in test_priority1.py
+and fixed an OCR bug where "mg/dL Seenote" dropped the unit.
+
+28
+00:07:20,000 --> 00:07:40,000
+Lab Notes covers all 5 rubric areas: data, guarded orchestration, Langfuse traces,
+eval plus failure fix, and repo quality. Synthetic tests do not prove clinical validity. Thanks!

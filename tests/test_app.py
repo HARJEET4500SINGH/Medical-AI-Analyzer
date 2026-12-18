@@ -16,3 +16,9 @@ def test_streamlit(monkeypatch):
     app.chat_input[0].set_value("Explain non-HDL cholesterol").run()
     assert "Unclassified" in app.session_state["history"][0][1].text
     assert not app.exception
+    app.chat_input[0].set_value("What range does MedlinePlus give for non-HDL?").run()
+    answer = app.session_state["history"][-1][1]
+    assert answer.kind == "range" and "Unclassified" in answer.text
+    assert "See note" in answer.text and "<130 mg/dL" in answer.text
+    assert answer.range_reference.marker == "Non-HDL cholesterol"
+    assert not app.exception
